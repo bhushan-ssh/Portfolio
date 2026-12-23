@@ -87,18 +87,6 @@
   gap: 12px;
   margin-bottom: 16px;
 }
-.award-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-hover);
-  background: var(--sage-light);
-  padding: 6px 9px;
-  border-radius: 100px;
-  letter-spacing: 0.05em;
-}
 .project-body h4 {
   display: flex;
   justify-content: space-between;

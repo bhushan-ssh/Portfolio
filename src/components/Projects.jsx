@@ -61,7 +61,7 @@ export default function Projects() {
         {featuredProjects.length > 0 && (
           <div className="project-group">
             <h3 className="project-group-title">Featured projects</h3>
-            <div className="project-grid featured-project-grid" key={filter}>
+            <div className={`project-grid ${featuredProjects.length === 2 ? "pair-project-grid" : "featured-project-grid"}`} key={filter}>
               {featuredProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -81,7 +81,7 @@ export default function Projects() {
                 {moreProjects.length} {moreProjects.length === 1 ? "project" : "projects"}
               </span>
             </div>
-            <div className="project-grid more-projects-grid" key={filter}>
+            <div className={`project-grid ${moreProjects.length === 2 ? "pair-project-grid" : "more-projects-grid"}`} key={filter}>
               {moreProjects.map((project) => (
                 <ProjectCard
                   key={project.id}

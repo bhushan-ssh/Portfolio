@@ -115,31 +115,6 @@
   object-fit: cover;
   object-position: center 38%;
 }
-.portrait-award {
-  position: absolute;
-  inset: auto 14px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 16px;
-  color: #fff;
-  border: 1px solid #ffffff38;
-  border-radius: 16px;
-  background: #173b2bf0;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px #12251a24;
-}
-.portrait-award strong { display: block; font-size: 0.8rem; font-weight: 600; }
-.portrait-award div > span { display: block; margin-top: 3px; font-size: 0.68rem; color: #d1dfd2; }
-.note-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
-  color: var(--lime);
-  background: #ffffff0d;
-}
 .hero-bottom {
   grid-column: 1 / -1;
   display: flex;

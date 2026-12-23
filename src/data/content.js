@@ -1,14 +1,8 @@
 export const achievements = [
   {
-    value: "1st place",
-    label: "SVIT HackVerse 2K26",
-    detail: "A team effort. An award-winning solution.",
-    icon: "trophy",
-  },
-  {
-    value: "Winner",
+    value: "2nd place",
     label: "TECHFUSION 2K25",
-    detail: "Micro Project Poster Presentation.",
+    detail: "Micro Project Competition.",
     icon: "trophy",
   },
   {
@@ -174,17 +168,6 @@ export const certifications = [
     date: "30 June 2026",
   },
   {
-    id: "hackverse-2026-certificate",
-    title: "SVIT HackVerse 2K26 — 1st Position",
-    issuer: "Sir Visvesvaraya Institute of Technology, Nashik",
-    kind: "Competition",
-    pdf: "certs/hackverse-2026-certificate.pdf",
-    thumbnail: "certs/thumbs/hackverse-2026-certificate.webp",
-    width: 597,
-    height: 450,
-    date: "24–25 April 2026",
-  },
-  {
     id: "spark-2025-certificate",
     title: "SPARK 2K25 — National Level Project Competition",
     issuer: "S.M.K.D. Education Society / M.K.D. Institute of Technology",
@@ -239,30 +222,6 @@ export const certifications = [
     height: 450,
     date: "18 April 2026",
   },
-  {
-    id: "hsc-certificate",
-    title: "Higher Secondary Certificate Examination",
-    issuer:
-      "Maharashtra State Board of Secondary and Higher Secondary Education, Pune",
-    kind: "School",
-    pdf: "certs/hsc-certificate.pdf",
-    thumbnail: "certs/thumbs/hsc-certificate.webp",
-    width: 312,
-    height: 450,
-    date: "25 May 2023",
-  },
-  {
-    id: "ssc-certificate",
-    title: "Secondary School Certificate Examination",
-    issuer:
-      "Maharashtra State Board of Secondary and Higher Secondary Education, Pune",
-    kind: "School",
-    pdf: "certs/ssc-certificate.pdf",
-    thumbnail: "certs/thumbs/ssc-certificate.webp",
-    width: 311,
-    height: 450,
-    date: "16 July 2021",
-  },
 ];
 
 
@@ -286,30 +245,10 @@ export const education = [
 
 export const projects = [
   {
-    id: "uptime",
-    title: "Uptime",
-    category: "Machine Learning",
-    featured: true,
-    award: "HACKATHON WINNER",
-    subtitle: "AI-powered predictive maintenance",
-    problem: "Estimate equipment life from sensor data to help anticipate failures.",
-    description:
-      "A predictive maintenance solution using machine learning to estimate remaining useful life and predict failures.",
-    tech: ["Python", "LSTM", "Streamlit", "Plotly"],
-    // TODO(Bhushan): confirm the held-out RUL RMSE/MAE and evaluation split before publishing a metric.
-    result: "1st place at SVIT HackVerse 2K26 · LSTM-based Remaining Useful Life prediction",
-    detail:
-      "Led a 4-person team to turn machine sensor data into maintenance insights.",
-    repo: "https://github.com/bhushan-ssh/Uptime",
-    image: "projects/uptime.webp",
-    width: 1117,
-    height: 613,
-    alt: "Uptime predictive maintenance preview showing a remaining useful life graph and failure mode insights",
-  },
-  {
     id: "careerlink",
     title: "CareerLink",
     category: "Web",
+    featured: true,
     subtitle: "Connecting students with opportunities",
     problem: "Coordinate campus placements across students, companies, and administrators.",
     description:

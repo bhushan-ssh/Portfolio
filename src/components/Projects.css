@@ -107,9 +107,14 @@
 }
 .featured-project-grid > :first-child .project-image img {
   object-fit: contain;
+  height: auto;
+  align-self: center;
 }
 .featured-project-grid > :first-child .project-body {
   padding: 40px;
+}
+.pair-project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .more-projects-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
