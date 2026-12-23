@@ -26,7 +26,6 @@ export default function Hero() {
           I turn complex ideas into useful products with thoughtful code and data.
         </p>
         <div className="hero-stats" aria-label="Portfolio highlights">
-          <span><Icon name="trophy" size={15} /> Hackathon winner</span>
           <span><strong>{projects.length}</strong> shipped projects</span>
           <span><strong>{achievements.find((item) => item.count)?.value}</strong> DSA problems</span>
         </div>
@@ -63,15 +62,6 @@ export default function Hero() {
             loading="eager"
             className="profile-photo"
           />
-          <div className="portrait-award">
-            <span className="note-icon">
-              <Icon name="trophy" size={22} />
-            </span>
-            <div>
-              <strong>Hackathon winner</strong>
-              <span>1st place · SVIT HackVerse 2K26</span>
-            </div>
-          </div>
         </div>
         <div className="portrait-study"><Icon name="education" size={18} /> IIT Madras · Data Science / B.E. IT</div>
       </div>

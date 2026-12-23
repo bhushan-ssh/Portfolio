@@ -17,6 +17,7 @@ const pass = (name) => {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
+    page.setDefaultTimeout(5000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(base, { waitUntil: "networkidle" });
@@ -28,14 +29,14 @@ const pass = (name) => {
       assert.ok(await staticPage.locator(`#${section}`).isVisible());
     }
     assert.equal(await staticPage.locator("h1").count(), 1);
-    assert.equal(await staticPage.locator(".project-card").count(), 6);
+    assert.equal(await staticPage.locator(".project-card").count(), 5);
     const { SITE_URL } = await import("../site.config.js");
     assert.equal(await staticPage.locator('link[rel="canonical"]').getAttribute("href"), `${SITE_URL}/`);
     const schema = JSON.parse(await staticPage.locator('script[type="application/ld+json"]').textContent());
     assert.equal(schema.alumniOf.length, 2);
     assert.ok(schema.sameAs.includes("https://www.kaggle.com/bhushanssh"));
     assert.deepEqual(await staticPage.locator(".achievement-strip strong").allTextContents(),
-      ["1st place", "Winner", "Runner-Up", "110+", "SQL & Java"]);
+      ["2nd place", "Runner-Up", "110+", "SQL & Java"]);
     await staticContext.close();
     pass("Prerendered content, metadata and nonduplicated milestones");
 
@@ -71,22 +72,22 @@ const pass = (name) => {
     }
     pass("Internal links resolve");
 
-    await page.getByRole("button", { name: "Web", exact: true }).click();
+    await page.getByRole("button", { name: /^Web/ }).click();
     assert.equal(await page.locator(".project-card").count(), 2);
     assert.equal(await page.getByRole("status").first().textContent(), "Showing 2 Web projects");
-    await page.getByRole("button", { name: "Machine Learning", exact: true }).click();
-    assert.equal(await page.locator(".project-card").count(), 4);
-    await page.getByRole("button", { name: "All 6" }).click();
-    assert.equal(await page.locator(".project-card").count(), 6);
+    await page.getByRole("button", { name: /^Machine Learning/ }).click();
+    assert.equal(await page.locator(".project-card").count(), 3);
+    await page.getByRole("button", { name: /^All/ }).click();
+    assert.equal(await page.locator(".project-card").count(), 5);
     pass("Project filters");
 
-    await page.getByRole("button", { name: "View screenshot of Uptime" }).click();
-    assert.ok(await page.getByRole("dialog", { name: "Uptime screenshot" }).isVisible());
+    await page.getByRole("button", { name: "View screenshot of CareerLink" }).click();
+    assert.ok(await page.getByRole("dialog", { name: "CareerLink screenshot" }).isVisible());
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("dialog").count(), 0);
     assert.equal(
       await page.locator(":focus").getAttribute("aria-label"),
-      "View screenshot of Uptime",
+      "View screenshot of CareerLink",
     );
     pass("Screenshot dialog and focus restoration");
 
@@ -109,8 +110,8 @@ const pass = (name) => {
     await page.keyboard.press("Escape");
     pass("Mobile navigation dialog");
 
-    await page.getByRole("button", { name: "Explore all 21 certificates" }).click();
-    assert.equal(await page.locator(".certificate-card").count(), 21);
+    await page.getByRole("button", { name: "Explore all 18 certificates" }).click();
+    assert.equal(await page.locator(".certificate-card").count(), 18);
     for (const href of await page.locator(".certificate-card a").evaluateAll((links) =>
       links.map((link) => link.href),
     )) {
@@ -122,7 +123,7 @@ const pass = (name) => {
     assert.equal(await page.locator(".certificate-card").count(), 3);
     pass("Certificate gallery and PDFs");
 
-    await page.getByRole("button", { name: "Explore all 21 certificates" }).click();
+    await page.getByRole("button", { name: "Explore all 18 certificates" }).click();
     for (const img of await page.locator("main img").all()) {
       assert.ok(Number(await img.getAttribute("width")) > 0);
       assert.ok(Number(await img.getAttribute("height")) > 0);
@@ -135,7 +136,7 @@ const pass = (name) => {
 
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.getByRole("button", { name: "Copy email", exact: true }).click();
-    await page.getByText("Email copied.", { exact: true }).waitFor();
+    await page.getByText("Copied!", { exact: true }).waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "bhushan.sonawane.tech@gmail.com");
     await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {
       configurable: true,

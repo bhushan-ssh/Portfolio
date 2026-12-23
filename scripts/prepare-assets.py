@@ -52,7 +52,7 @@ thumbs.mkdir(exist_ok=True)
 for source in (PUBLIC / 'certs').glob('*.pdf'):
     document = pdfium.PdfDocument(source)
     image = document[0].render(scale=1).to_pil().convert('RGB')
-    if source.stem.startswith(('hackverse-', 'spark-', 'techfusion-', 'technofest-')):
+    if source.stem.startswith(('spark-', 'techfusion-', 'technofest-')):
         image = image.rotate(90, expand=True)
     image.thumbnail((640, 450))
     save_asset(image, thumbs / f'{source.stem}.webp', quality=78, method=6)
@@ -81,4 +81,4 @@ for size, name in [(32, 'favicon-32.png'), (180, 'apple-touch-icon.png'), (192, 
     d.text((size * .2, size * .02), 'b', font=font(int(size * .78)), fill='white')
     save_asset(icon, PUBLIC / name)
 save_asset(icon, PUBLIC / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
-print('Prepared WebP images, 21 certificate thumbnails, social card, and icons.')
+print('Prepared WebP images, 18 certificate thumbnails, social card, and icons.')

@@ -50,11 +50,6 @@ export default function ProjectCard({ project, onPreview, onCaseStudy }) {
       <div className="project-body">
         <div className="project-meta">
           <span className="small-label">{project.category}</span>
-          {project.award && (
-            <span className="award-badge">
-              <Icon name="trophy" size={14} /> {project.award}
-            </span>
-          )}
         </div>
         <h4>
           {project.title}
@@ -68,7 +63,7 @@ export default function ProjectCard({ project, onPreview, onCaseStudy }) {
           <strong>Built</strong> {project.description}
         </p>
         <div className="project-result">
-          <Icon name={project.award ? "trophy" : "check"} size={17} />
+          <Icon name="check" size={17} />
           <span>{project.result}</span>
         </div>
         {project.detail && (
