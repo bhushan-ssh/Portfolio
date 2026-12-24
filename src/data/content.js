@@ -245,6 +245,71 @@ export const education = [
 
 export const projects = [
   {
+    id: "labready",
+    title: "LabReady",
+    category: "Web",
+    featured: true,
+    subtitle: "Tracking broken PCs in college computer labs",
+    problem: "Students find a broken PC and switch seats without telling anyone, so staff find out during a practical.",
+    description:
+      "A web app where students scan a PC's QR code to report a problem without logging in, and staff assign and track the repair.",
+    tech: ["Django REST Framework", "React", "MySQL", "Docker", "GitHub Actions"],
+    result: "In development · Tests & Docker build check on GitHub Actions",
+    detail:
+      "Shows how many PCs an upcoming practical is short and moves those repairs to the top.",
+    repo: "https://github.com/bhushan-ssh/Labready",
+    image: "projects/labready.webp",
+    width: 1280,
+    height: 810,
+    alt: "LabReady lab map with sample data, marking each PC as working, partly working or unusable",
+    caseStudy: {
+      resultLabel: "STATUS",
+      problem:
+        "Students who find a broken PC often switch seats without telling anyone, so lab staff only find out during a practical. LabReady lets students report the problem from the PC itself and shows staff what to repair first.",
+      contribution:
+        "Built the Django REST Framework API, React frontend, and MySQL data model. Students scan a QR code and report without logging in. Staff assign and repair the problem, then someone at the PC can confirm the fix or reopen it.",
+      decisions: [
+        "Blocked duplicate reports sent at the same time with database row locks and a unique key.",
+        "Checked staff permissions on the server and limited repeated reports.",
+        "Compared working PCs with the students expected at each practical, then moved the repairs it needs to the top.",
+        "Built a dashboard for repair time, common problems, and the PCs that fail most.",
+        "Set up GitHub Actions to run backend and frontend tests and a Docker build check.",
+      ],
+      outcome:
+        "LabReady is still being built and has no live demo yet. The screenshots use sample data.",
+      gallery: [
+        {
+          image: "projects/labready-report.webp",
+          width: 488,
+          height: 1055,
+          alt: "LabReady on a phone, showing PC-01 as unusable with an open problem and a list of problems to report",
+          caption: "Reporting a problem after scanning the QR code",
+        },
+        {
+          image: "projects/labready-practicals.webp",
+          width: 1280,
+          height: 800,
+          alt: "Upcoming practicals page showing a Python practical that is 2 PCs short, with 18 working for 20 students",
+          caption: "Checking if a lab has enough PCs for a practical",
+        },
+        {
+          image: "projects/labready-problems.webp",
+          width: 1280,
+          height: 810,
+          alt: "Staff problem list with filters, showing PCs needed for the next practical first and options to assign each repair",
+          caption: "Repairs needed for the next practical come first",
+        },
+        {
+          image: "projects/labready-dashboard.webp",
+          width: 1280,
+          height: 800,
+          alt: "Dashboard with unusable PCs, open problems, average repair time, and charts of common problems and PCs with the most problems",
+          caption: "Dashboard for repair time and repeat problems",
+        },
+      ],
+    },
+  },
+  {
     id: "careerlink",
     title: "CareerLink",
     category: "Web",
@@ -408,6 +473,7 @@ export const skills = [
     title: "Backend & Databases",
     icon: "server",
     items: [
+      "Django",
       "Flask",
       "REST APIs",
       "SQLAlchemy",
@@ -425,11 +491,13 @@ export const skills = [
     items: [
       "HTML",
       "CSS",
+      "React",
       "Vue 3",
       "Jinja2",
       "Streamlit",
       "Git",
       "GitHub",
+      "Docker",
       "Weights & Biases",
       "Kaggle",
     ],
@@ -470,6 +538,6 @@ export const asset = (path) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 export const projectImageSrcSet = (project) => project.image.endsWith(".webp")
-  ? [480, 640].map((width) => `${asset(project.image.replace(".webp", `-${width}.webp`))} ${width}w`)
+  ? [480, 640].filter((width) => width < project.width).map((width) => `${asset(project.image.replace(".webp", `-${width}.webp`))} ${width}w`)
     .concat(`${asset(project.image)} ${project.width}w`).join(", ")
   : undefined;

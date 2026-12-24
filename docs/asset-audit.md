@@ -22,6 +22,7 @@ many are image scans, so the readable visual text is the source of metadata.
 - public/profile.jpg: 1192 × 2120; optimized profile.webp generated.
 - public/projects/careerlink.png: 1917 × 907.
 - public/projects/quizmaster.png: 1919 × 911.
+- public/projects/labready*.jpg: five LabReady screenshots with sample data (1280 px wide; phone screenshot 488 × 1055).
 - public/resume.pdf: one page; unchanged.
 - 18 one-page certificates; originals unchanged apart from filenames.
 - WebP certificate previews generated, with sideways event scans rotated in previews only.

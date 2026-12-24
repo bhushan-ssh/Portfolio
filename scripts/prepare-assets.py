@@ -30,10 +30,14 @@ def save_asset(image, path, **options):
 
 for source in [PUBLIC / 'profile.jpg', *(PUBLIC / 'projects').glob('*.png'), *(PUBLIC / 'projects').glob('*.jpg')]:
     image = ImageOps.exif_transpose(Image.open(source)).convert('RGB')
-    image.thumbnail((960, 1440) if source.name == 'profile.jpg' else (1440, 900))
+    # Keep tall phone screenshots at a readable width.
+    portrait_shot = source.name == 'profile.jpg' or source.stem == 'labready-report'
+    image.thumbnail((960, 1440) if portrait_shot else (1440, 900))
     save_asset(image, source.with_suffix('.webp'), quality=85, method=6)
     if source.name != 'profile.jpg':
         for width in [480, 640]:
+            if width >= image.width:
+                continue
             thumbnail = image.resize((width, round(width * image.height / image.width)), Image.Resampling.LANCZOS)
             save_asset(thumbnail, source.with_name(f'{source.stem}-{width}.webp'), quality=80, method=6)
 

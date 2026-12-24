@@ -140,7 +140,7 @@ export default function Projects() {
                 />
               </div>
               <div className="case-study-result">
-                <span className="small-label">RESULT</span>
+                <span className="small-label">{selected.caseStudy.resultLabel ?? "RESULT"}</span>
                 <p>{selected.result}</p>
                 <small>{selected.caseStudy.outcome}</small>
               </div>
@@ -162,6 +162,24 @@ export default function Projects() {
                   </ul>
                 </section>
               </div>
+              {selected.caseStudy.gallery && (
+                <section className="case-study-gallery" aria-label="Screenshots">
+                  {selected.caseStudy.gallery.map((shot) => (
+                    <figure key={shot.image} className={shot.height > shot.width ? "portrait" : undefined}>
+                      <img
+                        src={asset(shot.image)}
+                        srcSet={projectImageSrcSet(shot)}
+                        sizes="(max-width: 550px) 85vw, 900px"
+                        alt={shot.alt}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                      />
+                      <figcaption>{shot.caption}</figcaption>
+                    </figure>
+                  ))}
+                </section>
+              )}
               <div className="case-study-footer">
                 <div className="tech-list">
                   {selected.tech.map((item) => (

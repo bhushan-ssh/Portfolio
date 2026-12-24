@@ -26,7 +26,7 @@ export default function Hero() {
           I turn complex ideas into useful products with thoughtful code and data.
         </p>
         <div className="hero-stats" aria-label="Portfolio highlights">
-          <span><strong>{projects.length}</strong> shipped projects</span>
+          <span><strong>{projects.length}</strong> projects</span>
           <span><strong>{achievements.find((item) => item.count)?.value}</strong> DSA problems</span>
         </div>
         <div className="hero-actions">
