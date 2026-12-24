@@ -29,7 +29,7 @@ const pass = (name) => {
       assert.ok(await staticPage.locator(`#${section}`).isVisible());
     }
     assert.equal(await staticPage.locator("h1").count(), 1);
-    assert.equal(await staticPage.locator(".project-card").count(), 5);
+    assert.equal(await staticPage.locator(".project-card").count(), 6);
     const { SITE_URL } = await import("../site.config.js");
     assert.equal(await staticPage.locator('link[rel="canonical"]').getAttribute("href"), `${SITE_URL}/`);
     const schema = JSON.parse(await staticPage.locator('script[type="application/ld+json"]').textContent());
@@ -73,12 +73,12 @@ const pass = (name) => {
     pass("Internal links resolve");
 
     await page.getByRole("button", { name: /^Web/ }).click();
-    assert.equal(await page.locator(".project-card").count(), 2);
-    assert.equal(await page.getByRole("status").first().textContent(), "Showing 2 Web projects");
+    assert.equal(await page.locator(".project-card").count(), 3);
+    assert.equal(await page.getByRole("status").first().textContent(), "Showing 3 Web projects");
     await page.getByRole("button", { name: /^Machine Learning/ }).click();
     assert.equal(await page.locator(".project-card").count(), 3);
     await page.getByRole("button", { name: /^All/ }).click();
-    assert.equal(await page.locator(".project-card").count(), 5);
+    assert.equal(await page.locator(".project-card").count(), 6);
     pass("Project filters");
 
     await page.getByRole("button", { name: "View screenshot of CareerLink" }).click();
@@ -97,6 +97,24 @@ const pass = (name) => {
     );
     await page.keyboard.press("Escape");
     pass("Case study dialog");
+
+    for (const width of [1440, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.getByRole("button", { name: "Case study: LabReady" }).click();
+      const shots = page.locator(".case-study-gallery img");
+      assert.equal(await shots.count(), 4);
+      for (const shot of await shots.all()) {
+        await shot.scrollIntoViewIfNeeded();
+        await shot.evaluate((image) => image.decode());
+        assert.ok(await shot.evaluate((image) => {
+          const natural = image.naturalWidth / image.naturalHeight;
+          return Math.abs(image.clientWidth / image.clientHeight - natural) < 0.02;
+        }), "Screenshot is stretched");
+      }
+      await page.keyboard.press("Escape");
+      assert.equal(await page.locator("dialog").count(), 0);
+    }
+    pass("LabReady screenshots load without stretching");
 
     await page.setViewportSize({ width: 360, height: 900 });
     await page.getByRole("button", { name: "Open navigation" }).click();
